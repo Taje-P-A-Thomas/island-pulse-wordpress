@@ -5,11 +5,12 @@ WordPress design code for the Island Pulse site.
 ## Contents
 
 - `mu-plugins/islandpulse-design.php` - brand styling, footer credit and scroll animations
-
-## Still to be found
-
-This file styles the event cards, event finder and request form, but the code that creates them is not here yet.
+- `mu-plugins/zz-island-pulse-refresh.php` - refreshed look (Space Grotesk headings, coral gradient buttons and glass event cards), a festival favicon, an `[ip_events]` shortcode, and an event-detail modal (date, venue, ticket tiers, blurb) wired to every "Get tickets" button so none is a dead link
 
 ## Install
 
-Copy `islandpulse-design.php` into `wp-content/mu-plugins/`. WordPress loads it automatically.
+Copy both files into `wp-content/mu-plugins/`. WordPress loads them automatically; the refresh file hooks late so its styles win.
+
+## Notes
+
+The refresh file now builds the event cards and an event-detail modal in the browser, so the earlier gap (styling with no event markup) is covered. A real ticket checkout is still handled off-site; the "Reserve / enquire" action points visitors to the enquiry page.
