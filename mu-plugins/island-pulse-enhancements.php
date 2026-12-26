@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Island Pulse portfolio polish
+ * Plugin Name: Island Pulse enhancements
  * Description: A search description and a concept-site label. Built by Taje Thomas.
  * Version: 1.0.0
  * Author: Taje Thomas
