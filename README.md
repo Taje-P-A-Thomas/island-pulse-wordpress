@@ -14,3 +14,7 @@ Copy both files into `wp-content/mu-plugins/`. WordPress loads them automaticall
 ## Notes
 
 The refresh file now builds the event cards and an event-detail modal in the browser, so the earlier gap (styling with no event markup) is covered. A real ticket checkout is still handled off-site; the "Reserve / enquire" action points visitors to the enquiry page.
+
+## Portfolio polish (mu-plugin)
+
+`mu-plugins/taje-islandpulse-polish.php` adds a search description and social preview tags, and a short "Concept site" note in the footer saying the site is a portfolio piece with sample names and prices. Copy it into `wp-content/mu-plugins/`.
