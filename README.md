@@ -1,5 +1,7 @@
 # Island Pulse
 
+![CI](https://github.com/Taje-P-A-Thomas/island-pulse-wordpress/actions/workflows/ci.yml/badge.svg)
+
 WordPress design code for the Island Pulse site.
 
 ## Contents
