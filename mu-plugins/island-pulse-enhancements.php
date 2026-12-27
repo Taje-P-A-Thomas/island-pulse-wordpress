@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 define( 'TAJE_SITE_DESC', 'Island Pulse: find Jamaica\'s festivals, parties and live events and get tickets in a few taps. A concept site by Taje Thomas.' );
 define( 'TAJE_SITE_IMG', '' );
 
-/* ---- Shared portfolio polish: search description + concept label ---- */
+/* ---- Shared portfolio extras: search description + concept label ---- */
 if ( ! function_exists( 'taje_polish_meta' ) ) {
 	function taje_polish_desc() {
 		$d = TAJE_SITE_DESC;
