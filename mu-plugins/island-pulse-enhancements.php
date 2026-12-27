@@ -279,16 +279,15 @@ add_action(
 		new MutationObserver(sync).observe(nameEl, {childList:true, characterData:true, subtree:true});
 	}
 	// Home page cards (day + month badge): put them in date order, soonest first.
+	var keyOf = function(c){
+		var m = (c.textContent || '').match(/(\d{1,2})\s*(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)/);
+		return m ? MONTHS[m[2]] * 100 + parseInt(m[1], 10) : 9999;
+	};
 	document.querySelectorAll('article').forEach(function(a){
 		var p = a.parentElement; if (!p || p.dataset.ipSorted) { return; }
 		var cards = Array.prototype.filter.call(p.children, function(c){ return c.tagName === 'ARTICLE'; });
-		if (cards.length < 3 || !cards[0].querySelector('.ip-ev-date')) { return; }
-		var key = function(c){
-			var b = c.querySelector('.ip-ev-date'); if (!b) { return 9999; }
-			var m = (b.querySelector('span') || {}).textContent || ''; var d = parseInt(b.textContent, 10) || 0;
-			return (MONTHS[m.trim().toUpperCase()] || 13) * 100 + d;
-		};
-		cards.sort(function(x,y){ return key(x) - key(y); }).forEach(function(c){ p.appendChild(c); });
+		if (cards.length < 3 || keyOf(cards[0]) === 9999) { return; }
+		cards.sort(function(x,y){ return keyOf(x) - keyOf(y); }).forEach(function(c){ p.appendChild(c); });
 		p.dataset.ipSorted = '1';
 	});
 })();
