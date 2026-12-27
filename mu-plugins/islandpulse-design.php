@@ -2,6 +2,8 @@
 /**
  * Plugin Name: Island Pulse Design
  * Description: Brand styling for the Island Pulse Events redesign (black, coral red and sunset gold).
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

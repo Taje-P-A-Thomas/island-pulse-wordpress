@@ -3,6 +3,8 @@
  * Plugin Name: Island Pulse — Refresh (look, events, ticket detail, favicon)
  * Description: New visual look (keeps the dark + coral scheme), coral favicon, [ip_events] shortcode, and an event-detail popup so every "Get tickets" button leads somewhere. Self-contained; edits no other files.
  * Version: 2.0.0
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
