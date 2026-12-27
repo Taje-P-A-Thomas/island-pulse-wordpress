@@ -23,7 +23,7 @@ WordPress · PHP 7.4+ · JavaScript (vanilla, inline) · CSS · MySQL · Infinit
 
 ## What's custom and what's stock
 
-- **Custom (in this repo):** three must-use plugins: `mu-plugins/islandpulse-design.php` (brand styling, footer credit, scroll animations), `mu-plugins/zz-island-pulse-refresh.php` (refreshed look, favicon, `[ip_events]` and the event-detail popup) and `mu-plugins/island-pulse-enhancements.php` (search description and concept note).
+- **Custom (in this repo):** three must-use plugins: `mu-plugins/islandpulse-design.php` (brand styling, footer credit, scroll animations), `mu-plugins/zz-island-pulse-refresh.php` (refreshed look, favicon, `[ip_events]` and the event-detail popup) and `mu-plugins/island-pulse-enhancements.php` (search description, concept note, full event dates in date order, and the booking form behind every "Get tickets").
 - **Stock (not in this repo):** WordPress itself, the site's theme, the events and ticket plugins and the other plugins installed on the host. A real ticket checkout is handled by those plugins; the popup's "Reserve / enquire" button points to the enquiry page.
 
 ## Folder layout
@@ -32,7 +32,7 @@ WordPress · PHP 7.4+ · JavaScript (vanilla, inline) · CSS · MySQL · Infinit
 mu-plugins/
   islandpulse-design.php          brand styling and footer credit
   zz-island-pulse-refresh.php     refreshed look, [ip_events], event popup
-  island-pulse-enhancements.php   search description and concept note
+  island-pulse-enhancements.php   search description, concept note, event dates, booking form
 tests/                            PHP tests (php tests/run.php)
 phpcs.xml.dist                    PHPCS rules
 composer.json, composer.lock      PHPCS and the WordPress standard

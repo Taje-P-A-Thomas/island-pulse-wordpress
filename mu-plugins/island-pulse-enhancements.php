@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Island Pulse enhancements
- * Description: A search description and a concept-site label. Built by Taje Thomas.
- * Version: 1.0.0
+ * Description: A search description, a concept-site label, full event dates in date order, and a working booking step for every event. Built by Taje Thomas.
+ * Version: 1.1.0
  * Author: Taje Thomas
  */
 if ( ! defined( 'ABSPATH' ) ) {
@@ -75,3 +75,225 @@ if ( ! function_exists( 'taje_polish_meta' ) ) {
 		}
 	);
 }
+
+/*
+ * ---- Events with full dates, soonest first ----
+ * The refresh file only defines this list if nothing else has, and this file loads first,
+ * so these dates and this order are the ones every event strip and popup uses.
+ */
+if ( ! function_exists( 'ip_refresh_events' ) ) {
+	function ip_refresh_events() {
+		return array(
+			'trinidad'    => array(
+				'mon'   => '16 FEB 2027',
+				'when'  => 'Feb 15 to 16, 2027',
+				'name'  => 'Trinidad Carnival',
+				'place' => 'Port of Spain, Trinidad',
+				'tag'   => 'Mas',
+				'blurb' => 'The greatest show on earth: two days of mas bands, pan and the biggest soca anthems of the year.',
+				'ga'    => 'from $120',
+				'vip'   => 'VIP $320',
+			),
+			'stlucia'     => array(
+				'mon'   => '9 MAY 2027',
+				'when'  => 'May 7 to 9, 2027',
+				'name'  => 'St Lucia Jazz and Arts',
+				'place' => 'Gros Islet, St Lucia',
+				'tag'   => 'Live',
+				'blurb' => 'Island jazz, R&B and world acts on open-air stages across St Lucia\'s north coast.',
+				'ga'    => 'from $95',
+				'vip'   => 'VIP $240',
+			),
+			'sumfest'     => array(
+				'mon'   => '19 JUL 2027',
+				'when'  => 'Jul 18 to 24, 2027',
+				'name'  => 'Reggae Sumfest',
+				'place' => 'Montego Bay, Jamaica',
+				'tag'   => 'Dancehall',
+				'blurb' => 'Seven nights of the biggest reggae and dancehall acts on the island, right on the Montego Bay waterfront.',
+				'ga'    => 'from $70',
+				'vip'   => 'VIP $180',
+			),
+			'cropover'    => array(
+				'mon'   => '4 AUG 2027',
+				'when'  => 'Aug 4, 2027',
+				'name'  => 'Crop Over Grand Kadooment',
+				'place' => 'Bridgetown, Barbados',
+				'tag'   => 'Soca',
+				'blurb' => 'Barbados\' carnival finale: feathers, soca trucks and a road march from sunrise to sundown.',
+				'ga'    => 'from $85',
+				'vip'   => 'VIP $210',
+			),
+			'spicemas'    => array(
+				'mon'   => '10 AUG 2027',
+				'when'  => 'Aug 9 to 10, 2027',
+				'name'  => 'Spice Mas Grenada',
+				'place' => 'St George, Grenada',
+				'tag'   => 'Jab Jab',
+				'blurb' => 'Grenada\'s raw, oil-soaked J\'ouvert and a full carnival weekend of pan and mas.',
+				'ga'    => 'from $60',
+				'vip'   => 'VIP $150',
+			),
+			'nottinghill' => array(
+				'mon'   => '30 AUG 2027',
+				'when'  => 'Aug 29 to 30, 2027',
+				'name'  => 'Notting Hill Carnival',
+				'place' => 'London, UK',
+				'tag'   => 'Street',
+				'blurb' => 'Europe\'s biggest street carnival: sound systems, mas and Caribbean food across west London.',
+				'ga'    => 'Free entry',
+				'vip'   => 'Grandstand from £95',
+			),
+		);
+	}
+}
+
+/* ---- Page wording that pointed at posters the page doesn't have ---- */
+add_filter(
+	'the_content',
+	function ( $c ) {
+		return str_replace( 'Tap a poster for times, ticket tiers and the venue.', 'Tap Get tickets on any event for its dates, ticket prices and to book.', $c );
+	},
+	20
+);
+
+/* ---- Booking form: [ip_group_form] (books tickets for one event, or asks for a group package) ---- */
+add_shortcode(
+	'ip_group_form',
+	function () {
+		$events = ip_refresh_events();
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only query values that only preselect the form or show the reference just saved.
+		$pick = isset( $_GET['event'] ) ? sanitize_key( wp_unslash( $_GET['event'] ) ) : '';
+		$tier = ( isset( $_GET['tier'] ) && 'vip' === $_GET['tier'] ) ? 'vip' : 'ga';
+		$done = isset( $_GET['booked'] ) ? sanitize_text_field( wp_unslash( $_GET['booked'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+		ob_start();
+		echo '<div class="ip-book" id="ip-book">';
+		if ( '' !== $done ) {
+			echo '<div class="ip-book__ok" role="status"><strong>Request received.</strong> Your reference is <b>' . esc_html( $done ) . '</b>. The events team replies within one business day with your tickets or package options. This is a concept site, so no payment is taken and no real tickets are sent.</div>';
+		}
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="ip-form-book">';
+		echo '<input type="hidden" name="action" value="ip_book">';
+		wp_nonce_field( 'ip_book', 'ip_book_nonce' );
+		echo '<label>Event<select name="event" required>';
+		foreach ( $events as $slug => $e ) {
+			echo '<option value="' . esc_attr( $slug ) . '"' . selected( $pick, $slug, false ) . '>' . esc_html( $e['name'] . ' · ' . $e['when'] ) . '</option>';
+		}
+		echo '</select></label>';
+		echo '<div class="ip-book__row"><label>Ticket type<select name="tier"><option value="ga"' . selected( $tier, 'ga', false ) . '>General</option><option value="vip"' . selected( $tier, 'vip', false ) . '>VIP</option><option value="group">Group bundle (6+)</option><option value="table">VIP table (8+)</option></select></label>';
+		echo '<label>How many<input type="number" name="qty" min="1" max="60" value="2" required></label></div>';
+		echo '<label>Your name<input type="text" name="name" autocomplete="name" required></label>';
+		echo '<div class="ip-book__row"><label>Email<input type="email" name="email" autocomplete="email" required></label>';
+		echo '<label>Phone (optional)<input type="tel" name="phone" autocomplete="tel"></label></div>';
+		echo '<label>Anything else? (optional)<textarea name="note" rows="3" placeholder="Birthday, company outing, seating needs"></textarea></label>';
+		echo '<button type="submit" class="ip-book__go">Send booking request</button>';
+		echo '<p class="ip-book__fine">No payment is taken now. We confirm prices and availability first.</p>';
+		echo '</form></div>';
+		return ob_get_clean();
+	}
+);
+
+/**
+ * Saves a booking request (the last 100 are kept) and sends the visitor back with a reference.
+ */
+function ip_book_handle() {
+	$back = wp_get_referer() ? wp_get_referer() : home_url( '/group-vip/' );
+	$back = remove_query_arg( array( 'booked' ), $back );
+	if ( ! isset( $_POST['ip_book_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['ip_book_nonce'] ) ), 'ip_book' ) ) {
+		wp_safe_redirect( $back );
+		exit;
+	}
+	$events = ip_refresh_events();
+	$ev     = isset( $_POST['event'] ) ? sanitize_key( wp_unslash( $_POST['event'] ) ) : '';
+	if ( ! isset( $events[ $ev ] ) ) {
+		wp_safe_redirect( $back );
+		exit;
+	}
+	$ref = 'IP-' . strtoupper( wp_generate_password( 6, false, false ) );
+	$row = array(
+		'ref'   => $ref,
+		'at'    => current_time( 'mysql' ),
+		'event' => $ev,
+		'tier'  => isset( $_POST['tier'] ) ? sanitize_key( wp_unslash( $_POST['tier'] ) ) : 'ga',
+		'qty'   => isset( $_POST['qty'] ) ? max( 1, min( 60, absint( $_POST['qty'] ) ) ) : 1,
+		'name'  => isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '',
+		'email' => isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '',
+		'phone' => isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '',
+		'note'  => isset( $_POST['note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['note'] ) ) : '',
+	);
+	$all = get_option( 'ip_booking_requests', array() );
+	if ( ! is_array( $all ) ) {
+		$all = array();
+	}
+	array_unshift( $all, $row );
+	update_option( 'ip_booking_requests', array_slice( $all, 0, 100 ), false );
+	wp_safe_redirect(
+		add_query_arg(
+			array(
+				'booked' => $ref,
+				'event'  => $ev,
+			),
+			$back
+		) . '#ip-book'
+	);
+	exit;
+}
+add_action( 'admin_post_nopriv_ip_book', 'ip_book_handle' );
+add_action( 'admin_post_ip_book', 'ip_book_handle' );
+
+/* ---- Styles, the popup's booking button, and theme cards in date order ---- */
+add_action(
+	'wp_footer',
+	function () {
+		if ( is_admin() ) {
+			return;
+		}
+		$events = ip_refresh_events();
+		echo '<style id="island-pulse-enhancements">'
+			. '.ip-book{display:grid;gap:14px}.ip-form-book{display:grid;gap:14px}.ip-form-book label{display:grid;gap:6px;font-weight:600;color:#f3f1ee;font-size:.95rem}'
+			. '.ip-book__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:600px){.ip-book__row{grid-template-columns:1fr}}'
+			. '.ip-form-book input,.ip-form-book select,.ip-form-book textarea{min-height:48px;width:100%}'
+			. '.ip-book__go{min-height:50px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff6a4d,#db4f3d);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}'
+			. '.ip-book__fine{margin:0;color:#c9c5c0;font-size:.88rem}.ip-book__ok{background:rgba(255,194,61,.12);border:1px solid rgba(255,194,61,.4);color:#f3f1ee;border-radius:14px;padding:14px 16px}'
+			. '.ip-ev__mon{white-space:nowrap}#ipm-when{margin:.2rem 0 .6rem;color:#ffc23d;font-weight:600}'
+			. '</style>';
+		?>
+<script>
+(function(){
+	var EV = <?php echo wp_json_encode( $events ); ?>;
+	var BOOK = <?php echo wp_json_encode( esc_url_raw( home_url( '/group-vip/' ) ) ); ?>;
+	var MONTHS = {JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+	var byName = {};
+	Object.keys(EV).forEach(function(k){ byName[EV[k].name] = k; });
+	// Popup: show the dates and send "Reserve" to a booking form for that event.
+	var nameEl = document.getElementById('ipm-name'), go = document.getElementById('ipm-go');
+	if (nameEl && go) {
+		var when = document.createElement('p'); when.id = 'ipm-when'; nameEl.parentNode.insertBefore(when, nameEl.nextSibling);
+		var sync = function(){
+			var slug = byName[nameEl.textContent];
+			if (!slug) { return; }
+			when.textContent = EV[slug].when;
+			go.textContent = 'Book tickets';
+			go.setAttribute('href', BOOK + '?event=' + encodeURIComponent(slug) + '#ip-book');
+		};
+		new MutationObserver(sync).observe(nameEl, {childList:true, characterData:true, subtree:true});
+	}
+	// Home page cards (day + month badge): put them in date order, soonest first.
+	document.querySelectorAll('article').forEach(function(a){
+		var p = a.parentElement; if (!p || p.dataset.ipSorted) { return; }
+		var cards = Array.prototype.filter.call(p.children, function(c){ return c.tagName === 'ARTICLE'; });
+		if (cards.length < 3 || !cards[0].querySelector('.ip-ev-date')) { return; }
+		var key = function(c){
+			var b = c.querySelector('.ip-ev-date'); if (!b) { return 9999; }
+			var m = (b.querySelector('span') || {}).textContent || ''; var d = parseInt(b.textContent, 10) || 0;
+			return (MONTHS[m.trim().toUpperCase()] || 13) * 100 + d;
+		};
+		cards.sort(function(x,y){ return key(x) - key(y); }).forEach(function(c){ p.appendChild(c); });
+		p.dataset.ipSorted = '1';
+	});
+})();
+</script>
+		<?php
+	},
+	120
+);
