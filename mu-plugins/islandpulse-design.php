@@ -3,41 +3,68 @@
  * Plugin Name: Island Pulse Design
  * Description: Brand styling for the Island Pulse Events redesign (black, coral red and sunset gold).
  */
-// Footer credit: "Built by Taje Thomas" (replaces any earlier agency credit).
-add_filter('theme_mod_footer_copyright_content', function () {
-  return '&copy; ' . date('Y') . ' ' . esc_html(get_bloginfo('name')) . ' &middot; Built by <strong>Taje Thomas</strong>';
-});
-add_action('template_redirect', function () {
-  if (is_admin() || wp_doing_ajax()) { return; }
-  ob_start(function ($html) {
-    $html = preg_replace('~(Created\s+and\s+)?(Designed|Developed|Created|Built|Website)\s+(and\s+\w+\s+)?by\s*<a[^>]*tempah[^>]*>.*?</a>~is', 'Built by <strong>Taje Thomas</strong>', $html);
-    $html = preg_replace('~<a[^>]*tempah[^>]*>.*?</a>~is', '', $html);
-    $html = preg_replace('~A\s+Tempah\s+L[Tt][Dd]\.?\s+Service~', '', $html);
-    return preg_replace('~Tempah\s*(Studios\s*)?(Limited|Ltd\.?|LTd\.?)~i', 'Taje Thomas', $html);
-  });
-});
-add_action('wp_enqueue_scripts', function () {
-  wp_enqueue_style('pw-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap', [], null);
-  wp_register_style('pw-design', false, [], '1.0');
-  wp_enqueue_style('pw-design');
-  wp_add_inline_style('pw-design', ip_design_css());
-}, 99);
 
-add_action('wp_footer', function () { ?>
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+// Footer credit: "Built by Taje Thomas" (replaces any earlier agency credit).
+add_filter(
+	'theme_mod_footer_copyright_content',
+	function () {
+		return '&copy; ' . gmdate( 'Y' ) . ' ' . esc_html( get_bloginfo( 'name' ) ) . ' &middot; Built by <strong>Taje Thomas</strong>';
+	}
+);
+add_action(
+	'template_redirect',
+	function () {
+		if ( is_admin() || wp_doing_ajax() ) {
+			return;
+		}
+		ob_start(
+			function ( $html ) {
+				$html = preg_replace( '~(Created\s+and\s+)?(Designed|Developed|Created|Built|Website)\s+(and\s+\w+\s+)?by\s*<a[^>]*tempah[^>]*>.*?</a>~is', 'Built by <strong>Taje Thomas</strong>', $html );
+				$html = preg_replace( '~<a[^>]*tempah[^>]*>.*?</a>~is', '', $html );
+				$html = preg_replace( '~A\s+Tempah\s+L[Tt][Dd]\.?\s+Service~', '', $html );
+				return preg_replace( '~Tempah\s*(Studios\s*)?(Limited|Ltd\.?|LTd\.?)~i', 'Taje Thomas', $html );
+			}
+		);
+	}
+);
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'pw-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external Google Fonts file; a version string would only break its caching.
+		wp_register_style( 'pw-design', false, array(), '1.0' );
+		wp_enqueue_style( 'pw-design' );
+		wp_add_inline_style( 'pw-design', ip_design_css() );
+	},
+	99
+);
+
+add_action(
+	'wp_footer',
+	function () { ?>
 <script>
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var els=document.querySelectorAll('.pw-reveal,.pw-cards>.pw-card,.pw-steps>.wp-block-column,.pw-quote,.pw-faq details,.ip-ev');
 if(!('IntersectionObserver' in window)){return}document.documentElement.classList.add('pw-anim');
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 [].forEach.call(els,function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)})})();
 </script>
-<?php }, 99);
+		<?php
+	},
+	99
+);
 
-add_action('enqueue_block_editor_assets', function () {
-  wp_enqueue_style('pw-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap', [], null);
-});
+add_action(
+	'enqueue_block_editor_assets',
+	function () {
+		wp_enqueue_style( 'pw-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- external Google Fonts file; a version string would only break its caching.
+	}
+);
 
 function ip_design_css() {
-  return <<<CSS
+	return <<<'CSS'
 :root{--ip-black:#050505;--ip-ink:#0E0E0F;--ip-card:#151517;--ip-line:rgba(255,255,255,.09);--ip-red:#DB4F3D;--ip-red-d:#B93A2A;--ip-gold:#FFC23D;--ip-green:#5BBF4A;--ip-text:#F3F1EE;--ip-muted:#A8A4A0;--pw-radius:18px}
 html,body{background:var(--ip-black)!important}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ip-text);-webkit-font-smoothing:antialiased}
