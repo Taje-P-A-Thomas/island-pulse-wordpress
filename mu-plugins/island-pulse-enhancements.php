@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Island Pulse enhancements
  * Description: A search description, a concept-site label, full event dates in date order, and a working booking step for every event. Built by Taje Thomas.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Taje Thomas
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -159,6 +159,59 @@ add_filter(
 	20
 );
 
+/*
+ * What's On lists the Kingston nights from the events calendar too, so both pages show the same
+ * events. Each one links to its own event page, where its tickets are booked.
+ */
+function ip_calendar_nights_html() {
+	if ( ! function_exists( 'tribe_get_events' ) ) {
+		return '';
+	}
+	$events = tribe_get_events(
+		array(
+			'posts_per_page' => 12,
+			'start_date'     => current_time( 'Y-m-d H:i:s' ),
+			'eventDisplay'   => 'list',
+		)
+	);
+	if ( empty( $events ) ) {
+		return '';
+	}
+	$html = '<h2 class="ip-nights__title">Kingston nights</h2><p class="ip-nights__lede">Parties and fetes in Jamaica from the events calendar. Each one opens its own page with tickets.</p><div class="ip-ev-grid">';
+	foreach ( $events as $ev ) {
+		$start = function_exists( 'tribe_get_start_date' ) ? tribe_get_start_date( $ev, false, 'j M Y' ) : get_the_date( 'j M Y', $ev );
+		$venue = function_exists( 'tribe_get_venue' ) ? tribe_get_venue( $ev->ID ) : '';
+		$cost  = function_exists( 'tribe_get_cost' ) ? tribe_get_cost( $ev->ID, true ) : '';
+		$html .= '<div class="ip-ev"><div class="ip-ev__top"><span class="ip-ev__mon">' . esc_html( strtoupper( $start ) ) . '</span><span class="ip-ev__tag">Kingston</span></div>'
+			. '<p class="ip-ev__name">' . esc_html( get_the_title( $ev ) ) . '</p>'
+			. '<p class="ip-ev__place">' . esc_html( trim( wp_strip_all_tags( (string) $venue ) . ( $cost ? ' · ' . wp_strip_all_tags( (string) $cost ) : '' ), ' ·' ) ) . '</p>'
+			. '<a class="ip-ev__btn" href="' . esc_url( get_permalink( $ev ) . '#tribe-tickets' ) . '">Get tickets</a></div>';
+	}
+	return $html . '</div>';
+}
+add_filter(
+	'the_content',
+	function ( $c ) {
+		if ( ! is_page( 'whats-on' ) || ! in_the_loop() || ! is_main_query() ) {
+			return $c;
+		}
+		$nights = ip_calendar_nights_html();
+		if ( '' === $nights ) {
+			return $c;
+		}
+		// Above the "Prefer a calendar?" line when the page has it, otherwise at the end.
+		$at = strpos( $c, 'Prefer a calendar?' );
+		if ( false !== $at ) {
+			$p = strrpos( substr( $c, 0, $at ), '<p' );
+			if ( false !== $p ) {
+				return substr( $c, 0, $p ) . $nights . substr( $c, $p );
+			}
+		}
+		return $c . $nights;
+	},
+	25
+);
+
 /* ---- Booking form: [ip_group_form] (books tickets for one event, or asks for a group package) ---- */
 add_shortcode(
 	'ip_group_form',
@@ -258,6 +311,7 @@ add_action(
 			. '.ip-book__go{min-height:50px;border:0;border-radius:999px;background:linear-gradient(135deg,#ff6a4d,#db4f3d);color:#fff;font-weight:700;font-size:1rem;cursor:pointer}'
 			. '.ip-book__fine{margin:0;color:#c9c5c0;font-size:.88rem}.ip-book__ok{background:rgba(255,194,61,.12);border:1px solid rgba(255,194,61,.4);color:#f3f1ee;border-radius:14px;padding:14px 16px}'
 			. '.ip-ev__mon{white-space:nowrap}#ipm-when{margin:.2rem 0 .6rem;color:#ffc23d;font-weight:600}'
+			. '.ip-nights__title{margin:2.4rem 0 .4rem}.ip-nights__lede{color:#c9c5c0;margin:0 0 1rem}a.ip-ev__btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}'
 			. '</style>';
 		?>
 <script>

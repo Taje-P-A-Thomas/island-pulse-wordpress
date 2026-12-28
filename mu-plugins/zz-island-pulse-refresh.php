@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Island Pulse — Refresh (look, events, ticket detail, favicon)
  * Description: New visual look (keeps the dark + coral scheme), coral favicon, [ip_events] shortcode, and an event-detail popup so every "Get tickets" button leads somewhere. Self-contained; edits no other files.
- * Version: 2.0.0
+ * Version: 2.1.0
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -204,6 +204,7 @@ add_action(
 	});
 	// Theme's hardcoded "Get tickets" cards: match by event name to open the right popup
 	var WHATSON = <?php echo wp_json_encode( esc_url_raw( home_url( '/whats-on/' ) ) ); ?>;
+	var BOOKING = <?php echo wp_json_encode( esc_url_raw( home_url( '/group-vip/' ) ) ); ?>;
 	var byName = {};
 	Object.keys(DATA).forEach(function(k){ byName[DATA[k].name.toLowerCase().replace(/[^a-z]/g,'')] = k; });
 	document.querySelectorAll('a').forEach(function(a){
@@ -221,8 +222,14 @@ add_action(
 		if(h){ var key=h.textContent.toLowerCase().replace(/[^a-z]/g,''); if(byName[key]){slug=byName[key];} }
 		card = card.parentElement;
 	}
-	if(slug){ a.addEventListener('click', function(ev){ ev.preventDefault(); openEv(slug); }); }
-	else if(a.tagName==='A'){ a.setAttribute('href', WHATSON); }
+	var href = a.tagName==='A' ? (a.getAttribute('href')||'') : '';
+	if(slug){
+		// A real address too, so the link still works opened in a new tab or before scripts load.
+		if(a.tagName==='A' && (href==='' || href==='#')){ a.setAttribute('href', BOOKING + '?event=' + encodeURIComponent(slug) + '#ip-book'); }
+		a.addEventListener('click', function(ev){ ev.preventDefault(); openEv(slug); });
+	}
+	// Only links that lead nowhere go to What's On; the calendar's own "Get Tickets" keep their event page.
+	else if(a.tagName==='A' && (href==='' || href==='#')){ a.setAttribute('href', WHATSON); }
 	});
 })();
 </script>
