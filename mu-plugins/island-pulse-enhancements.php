@@ -183,9 +183,9 @@ function ip_calendar_nights_html() {
 		$venue = function_exists( 'tribe_get_venue' ) ? tribe_get_venue( $ev->ID ) : '';
 		$cost  = function_exists( 'tribe_get_cost' ) ? tribe_get_cost( $ev->ID, true ) : '';
 		$html .= '<div class="ip-ev"><div class="ip-ev__top"><span class="ip-ev__mon">' . esc_html( strtoupper( $start ) ) . '</span><span class="ip-ev__tag">Kingston</span></div>'
-			. '<p class="ip-ev__name">' . esc_html( get_the_title( $ev ) ) . '</p>'
-			. '<p class="ip-ev__place">' . esc_html( trim( wp_strip_all_tags( (string) $venue ) . ( $cost ? ' · ' . wp_strip_all_tags( (string) $cost ) : '' ), ' ·' ) ) . '</p>'
-			. '<a class="ip-ev__btn" href="' . esc_url( get_permalink( $ev ) . '#tribe-tickets' ) . '">Get tickets</a></div>';
+		. '<p class="ip-ev__name">' . esc_html( get_the_title( $ev ) ) . '</p>'
+		. '<p class="ip-ev__place">' . esc_html( trim( wp_strip_all_tags( (string) $venue ) . ( $cost ? ' · ' . wp_strip_all_tags( (string) $cost ) : '' ), ' ·' ) ) . '</p>'
+		. '<a class="ip-ev__btn" href="' . esc_url( get_permalink( $ev ) . '#tribe-tickets' ) . '">Get tickets</a></div>';
 	}
 	return $html . '</div>';
 }
