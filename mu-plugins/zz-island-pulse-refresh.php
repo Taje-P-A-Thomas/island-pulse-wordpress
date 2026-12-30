@@ -88,7 +88,8 @@ add_action(
 		echo '<link rel="icon" href="data:image/svg+xml,' . rawurlencode( $svg ) . '">' . "\n";
 		?>
 <style id="ip-refresh">
-:root{--ip-coral:#db4f3d;--ip-coral-2:#ff6a4d;--ip-ink:#0a0807;--ip-cream:#f3f1ee;}
+:root{--ip-coral:#db4f3d;--ip-coral-2:#ff6a4d;--ip-ink:#0a0807;--ip-cream:#f3f1ee;--ip-cta-1:#c8412d;--ip-cta-2:#a93424;}
+/* Ticket buttons: a deeper coral so white text reads at 5:1 or more (the bright coral stays for labels). */
 body,.nv-content-wrap,.entry-content{font-family:"Inter",system-ui,sans-serif;}
 h1,h2,h3,h4,.wp-block-heading{font-family:"Space Grotesk","Inter",sans-serif !important;letter-spacing:-.02em;}
 h1{font-weight:700 !important;line-height:1.02 !important;}
@@ -96,7 +97,7 @@ main h1,.hero h1{font-size:clamp(2.6rem,6vw,4.4rem) !important;}
 h2{font-weight:700 !important;font-size:clamp(1.8rem,3.4vw,2.7rem) !important;letter-spacing:-.025em;}
 /* Primary buttons / CTAs -> coral gradient */
 .wp-block-button__link,a.button,.ip-ev__btn,button.menu-toggle,.nv-navbar .wp-block-button__link{
-background:linear-gradient(135deg,var(--ip-coral-2),var(--ip-coral)) !important;color:#fff !important;
+background:linear-gradient(135deg,var(--ip-cta-1),var(--ip-cta-2)) !important;color:#fff !important;
 border:0 !important;border-radius:999px !important;font-weight:600 !important;letter-spacing:.01em;
 box-shadow:0 10px 26px rgba(219,79,61,.32) !important;transition:transform .18s ease,box-shadow .18s ease !important;}
 .wp-block-button__link:hover,a.button:hover,.ip-ev__btn:hover{transform:translateY(-2px) !important;box-shadow:0 16px 34px rgba(219,79,61,.44) !important;}
@@ -132,7 +133,7 @@ padding:5px 11px;border-radius:999px;}
 #ip-modal .ip-tier b{display:block;font-family:"Space Grotesk",sans-serif;color:#fff;font-size:1.05rem;}
 #ip-modal .ip-tier span{font-size:12px;color:#b9b2ab;letter-spacing:.06em;text-transform:uppercase;}
 #ip-modal .ip-go{display:block;text-align:center;text-decoration:none;color:#fff;font-weight:600;padding:13px;
-border-radius:999px;background:linear-gradient(135deg,var(--ip-coral-2),var(--ip-coral));box-shadow:0 10px 26px rgba(219,79,61,.32);}
+border-radius:999px;background:linear-gradient(135deg,var(--ip-cta-1),var(--ip-cta-2));box-shadow:0 10px 26px rgba(219,79,61,.32);}
 #ip-modal .ip-x{float:right;cursor:pointer;color:#b9b2ab;font-size:22px;line-height:1;border:0;background:none;}
 #ip-modal .ip-note{font-size:12px;color:#9a938c;text-align:center;margin:.8rem 0 0;}
 </style>

@@ -82,8 +82,8 @@ a{color:var(--ip-gold)}a:hover{color:#fff}
 .nav-ul a:hover,.nav-ul li.current-menu-item>.wrap>a{color:var(--ip-gold)!important}
 .nav-ul .sub-menu{background:#121214!important;border:1px solid var(--ip-line);border-radius:14px;padding:6px 0}
 .nav-ul .sub-menu a{color:#E8E6E3!important}
-.nav-ul li.pw-menu-cta>.wrap>a,.nav-ul li.pw-menu-cta>a{background:var(--ip-red);color:#fff!important;border-radius:999px;padding:.55em 1.25em!important;box-shadow:0 8px 22px rgba(219,79,61,.35)}
-.nav-ul li.pw-menu-cta>.wrap>a:hover{background:var(--ip-red-d)}
+.nav-ul li.pw-menu-cta>.wrap>a,.nav-ul li.pw-menu-cta>a{background:var(--ip-red-d);color:#fff!important;border-radius:999px;padding:.55em 1.25em!important;box-shadow:0 8px 22px rgba(219,79,61,.35)}
+.nav-ul li.pw-menu-cta>.wrap>a:hover{background:#9e2f21}
 .builder-item--header_cart_icon svg,.header .nv-icon svg,.menu-item-nav-search svg{fill:#fff!important;color:#fff!important}
 /* wordmark */
 .site-logo .brand img{display:none!important}
@@ -94,8 +94,8 @@ a{color:var(--ip-gold)}a:hover{color:#fff}
 .builder-item--logo{min-width:max-content}
 .site-description,.site-logo .title-logo-wrapper{display:none!important}
 /* buttons */
-.wp-block-button__link,.button,button[type=submit],input[type=submit],.tribe-common-c-btn,.tribe-common .tribe-common-c-btn,.tribe-tickets__tickets-buy,.tribe-common-c-btn-border{background:var(--ip-red)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:.85em 1.6em!important;font-weight:600!important;font-family:Inter,sans-serif!important;box-shadow:0 10px 24px rgba(219,79,61,.3);transition:transform .15s,background .15s}
-.wp-block-button__link:hover,.button:hover,button[type=submit]:hover,input[type=submit]:hover,.tribe-common-c-btn:hover{background:var(--ip-red-d)!important;transform:translateY(-1px)}
+.wp-block-button__link,.button,button[type=submit],input[type=submit],.tribe-common-c-btn,.tribe-common .tribe-common-c-btn,.tribe-tickets__tickets-buy,.tribe-common-c-btn-border{background:var(--ip-red-d)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:.85em 1.6em!important;font-weight:600!important;font-family:Inter,sans-serif!important;box-shadow:0 10px 24px rgba(219,79,61,.3);transition:transform .15s,background .15s}
+.wp-block-button__link:hover,.button:hover,button[type=submit]:hover,input[type=submit]:hover,.tribe-common-c-btn:hover{background:#9e2f21!important;transform:translateY(-1px)}
 .is-style-outline .wp-block-button__link{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)!important}
 /* sections */
 .pw-section{padding:clamp(56px,8vw,104px) 20px!important;margin:0!important}
@@ -218,7 +218,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ip-red)!important;box
 .ip-ev-meta{color:var(--ip-muted);font-size:.9rem;display:flex;gap:6px;align-items:center}
 .ip-ev-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--ip-line)}
 .ip-ev-price{font-weight:700;color:#fff}.ip-ev-price small{display:block;font-weight:500;color:var(--ip-muted);font-size:.75rem}
-.ip-ev-cta{background:var(--ip-red);color:#fff;border-radius:999px;padding:.55em 1.1em;font-weight:600;font-size:.88rem}
+.ip-ev-cta{background:var(--ip-red-d);color:#fff;border-radius:999px;padding:.55em 1.1em;font-weight:600;font-size:.88rem}
 .ip-ev-left{font-size:.78rem;color:var(--ip-green);font-weight:600}
 .ip-count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px}
 .ip-count div{background:rgba(255,255,255,.06);border:1px solid var(--ip-line);border-radius:16px;padding:12px 6px;text-align:center}
@@ -237,7 +237,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--ip-red)!important;box
 .ip-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 .ip-chip{background:#0B0B0C;border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:.5em 1em;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .15s;box-shadow:none!important}
 .ip-chip:hover{border-color:var(--ip-gold)}
-.ip-chip.on{background:var(--ip-red);border-color:var(--ip-red)}
+.ip-chip.on{background:var(--ip-red-d);border-color:var(--ip-red-d)}
 .ip-finder h4{margin:0;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ip-gold);font-family:Inter,sans-serif}
 .ip-empty{grid-column:1/-1;text-align:center;color:var(--ip-muted);padding:30px;border:1px dashed var(--ip-line);border-radius:18px}
 .ip-form{background:var(--ip-card);border:1px solid var(--ip-line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
