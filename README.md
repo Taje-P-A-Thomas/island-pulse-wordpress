@@ -26,7 +26,7 @@ WordPress · PHP 7.4+ · JavaScript (vanilla, inline) · CSS · MySQL · Infinit
 
 ## What's custom and what's stock
 
-- **Custom (in this repo):** four must-use plugins: `mu-plugins/island-pulse-at-a-glance.php` (the ticket requests dashboard widget), `mu-plugins/islandpulse-design.php` (brand styling, footer credit, scroll animations), `mu-plugins/zz-island-pulse-refresh.php` (refreshed look, favicon, `[ip_events]` and the event-detail popup) and `mu-plugins/island-pulse-enhancements.php` (search description, concept note, full event dates in date order, and the booking form behind every "Get tickets").
+- **Custom (in this repo):** five must-use plugins: `mu-plugins/island-pulse-at-a-glance.php` (the ticket requests dashboard widget), `mu-plugins/islandpulse-design.php` (brand styling, footer credit, scroll animations), `mu-plugins/zz-island-pulse-refresh.php` (refreshed look, favicon, `[ip_events]` and the event-detail popup) and `mu-plugins/island-pulse-enhancements.php` (search description, concept note, full event dates in date order, and the booking form behind every "Get tickets") and `mu-plugins/island-pulse-festival-finder.php` (the `[ip_finder]` block on the Festival Finder page: pick when you're free, your vibe and your budget, and only the fetes that fit stay on screen).
 - **PayPal test checkout (in this repo):** `paypal-sandbox-checkout/`, a plugin that adds PayPal sandbox test payments (no real money); see [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).
 - **Stock (not in this repo):** WordPress itself, the site's theme, the events and ticket plugins and the other plugins installed on the host. A real ticket checkout is handled by those plugins; the popup's "Reserve / enquire" button points to the enquiry page.
 
@@ -38,6 +38,7 @@ mu-plugins/
   islandpulse-design.php          brand styling and footer credit
   zz-island-pulse-refresh.php     refreshed look, [ip_events], event popup
   island-pulse-enhancements.php   search description, concept note, event dates, booking form
+  island-pulse-festival-finder.php  [ip_finder]: filter fetes by month, vibe and budget
 paypal-sandbox-checkout/          PayPal test checkout plugin (sandbox only, no real money)
 tests/                            PHP tests (php tests/run.php)
 phpcs.xml.dist                    PHPCS rules
@@ -46,7 +47,7 @@ composer.json, composer.lock      PHPCS and the WordPress standard
 
 ## Install
 
-Copy the four files in `mu-plugins/` into `wp-content/mu-plugins/`. WordPress loads them automatically; the refresh file hooks late so its styles win.
+Copy the five files in `mu-plugins/` into `wp-content/mu-plugins/`. WordPress loads them automatically; the refresh file hooks late so its styles win.
 
 Optional: install `paypal-sandbox-checkout/` for PayPal test payments, as described under [PayPal test checkout (sandbox)](#paypal-test-checkout-sandbox).
 
