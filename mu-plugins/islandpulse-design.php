@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_filter(
 	'theme_mod_footer_copyright_content',
 	function () {
-		return '&copy; ' . gmdate( 'Y' ) . ' ' . esc_html( get_bloginfo( 'name' ) ) . ' &middot; Built by <strong>Taje Thomas</strong>';
+		return '&copy; ' . gmdate( 'Y' ) . ' ' . esc_html( get_bloginfo( 'name' ) ) . ' &middot; Designed and Developed by <strong>Tajé Pierre André Thomas</strong>';
 	}
 );
 add_action(
@@ -25,7 +25,7 @@ add_action(
 		}
 		ob_start(
 			function ( $html ) {
-				$html = preg_replace( '~(Created\s+and\s+)?(Designed|Developed|Created|Built|Website)\s+(and\s+\w+\s+)?by\s*<a[^>]*tempah[^>]*>.*?</a>~is', 'Built by <strong>Taje Thomas</strong>', $html );
+				$html = preg_replace( '~(Created\s+and\s+)?(Designed|Developed|Created|Built|Website)\s+(and\s+\w+\s+)?by\s*<a[^>]*tempah[^>]*>.*?</a>~is', 'Designed and Developed by <strong>Tajé Pierre André Thomas</strong>', $html );
 				$html = preg_replace( '~<a[^>]*tempah[^>]*>.*?</a>~is', '', $html );
 				$html = preg_replace( '~A\s+Tempah\s+L[Tt][Dd]\.?\s+Service~', '', $html );
 				return preg_replace( '~Tempah\s*(Studios\s*)?(Limited|Ltd\.?|LTd\.?)~i', 'Taje Thomas', $html );

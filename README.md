@@ -6,7 +6,7 @@ Custom WordPress code for **Island Pulse Events**, a site for Caribbean festival
 
 **Live site:** https://islandpulse.42web.io
 
-Built by Taje Thomas.
+Designed and Developed by Tajé Pierre André Thomas.
 
 ## Features
 
