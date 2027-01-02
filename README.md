@@ -8,6 +8,14 @@ Custom WordPress code for **Island Pulse Events**, a site for Caribbean festival
 
 Designed and Developed by Tajé Pierre André Thomas.
 
+## Screenshots
+
+From the live site, January 2027.
+
+| | |
+| --- | --- |
+| ![Home: Caribbean festivals with tickets in seconds](docs/screenshots/home.jpg)<br>Home: Caribbean festivals with tickets in seconds | ![Festival Finder: filter fetes by month, vibe and budget](docs/screenshots/festival-finder.jpg)<br>Festival Finder: filter fetes by month, vibe and budget |
+
 ## Features
 
 - Brand styling in black, coral red and sunset gold, with scroll animations
